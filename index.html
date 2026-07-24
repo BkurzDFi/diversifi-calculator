@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DiversiFi Calculator — Multi-Strategy Wealth Illustration</title>
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+
+<header class="top noprint">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="wordmark">
+        <img src="assets/dfi_logo.png" alt="DiversiFi Capital" class="logo">
+        <div class="name">DiversiFi Calculator<small>Multi-Strategy Wealth Illustration</small></div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="tab present-toggle" id="presentBtn">Present mode</button>
+        <select id="scenarioList" class="tab ghost"></select>
+        <button type="button" class="tab ghost" id="saveScenario">Save scenario</button>
+        <button type="button" class="tab ghost" id="resetBtn">Reset</button>
+        <button type="button" class="tab ghost" id="printBtn">⎙ Print report</button>
+      </div>
+    </div>
+    <nav class="tabs">
+      <span class="tab-group-label">Client walkthrough</span>
+      <button type="button" class="tab" id="tab-profile">Client Profile</button>
+      <button type="button" class="tab" id="tab-strategies">Strategies</button>
+      <button type="button" class="tab" id="tab-results">Results</button>
+      <span class="tab-divider" aria-hidden="true"></span>
+      <span class="tab-group-label">Advisor detail</span>
+      <button type="button" class="tab" id="tab-allocation">Allocation</button>
+      <button type="button" class="tab" id="tab-buckets">Buckets</button>
+      <button type="button" class="tab" id="tab-detail">Strategy Detail</button>
+      <button type="button" class="tab" id="tab-tax">Tax Picture</button>
+    </nav>
+  </div>
+</header>
+
+<div class="printhead print-only">
+  <img src="assets/dfi_logo.png" alt="DiversiFi Capital" class="logo">
+  <div><b>DiversiFi Capital — Strategy Illustration</b><br><span id="preparedFor"></span></div>
+</div>
+
+<div class="kpibar">
+  <div class="wrap kpirow">
+    <div id="kpis" class="kpis"></div>
+    <div class="seg horizon noprint" id="horizonSeg" aria-label="Projection horizon">
+      <button type="button" data-h="10">10 yr</button>
+      <button type="button" data-h="15">15 yr</button>
+      <button type="button" data-h="20">20 yr</button>
+      <button type="button" data-h="30">30 yr</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="present-banner noprint">👁 Present mode — advisor inputs hidden. Toggle it off in the header to edit assumptions.</div>
+  <div class="viewintro noprint" id="viewIntro"></div>
+  <section id="view-profile" class="view"></section>
+  <section id="view-strategies" class="view hidden"></section>
+  <section id="view-allocation" class="view hidden"></section>
+  <section id="view-buckets" class="view hidden"></section>
+  <section id="view-detail" class="view hidden"></section>
+  <section id="view-results" class="view hidden"></section>
+  <section id="view-tax" class="view hidden"></section>
+
+  <footer class="disc">
+    For illustrative and educational purposes only. This tool models simplified versions of complex strategies
+    (Quantinno DEALS, exchange funds, charitable remainder trusts, GRATs, Roth conversions) using editable
+    assumptions — it does not use actual manager performance data and is not investment, tax, or legal advice.
+    Tax figures use 2026 federal and California brackets and simplified treatments (e.g., CRT payout tiers,
+    charitable deduction factors). Consult your advisors before acting. © DiversiFi Capital.
+  </footer>
+</main>
+
+<div id="printReport"></div>
+
+<script src="js/util.js?v=2"></script>
+<script src="js/tax.js?v=2"></script>
+<script src="js/state.js?v=2"></script>
+<script src="js/buckets.js?v=2"></script>
+<script src="js/strategies/quantinno.js?v=2"></script>
+<script src="js/strategies/grat.js?v=2"></script>
+<script src="js/strategies/cache.js?v=2"></script>
+<script src="js/strategies/crt.js?v=2"></script>
+<script src="js/strategies/roth.js?v=2"></script>
+<script src="js/projection.js?v=2"></script>
+<script src="js/charts.js?v=2"></script>
+<script src="js/ui/tips.js?v=2"></script>
+<script src="js/ui/inputs.js?v=2"></script>
+<script src="js/ui/allocation.js?v=2"></script>
+<script src="js/ui/strategyPanels.js?v=2"></script>
+<script src="js/ui/results.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
+</body>
+</html>
